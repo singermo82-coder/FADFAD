@@ -59,6 +59,16 @@
   .st { font-size: 13px; width: 18px; text-align: center; flex: none; }
   .st.done { color: #2e9e5b; } .st.doing { color: #d98a00; } .st.todo { color: #9aa0ad; }
   .rowbtns { display: flex; gap: 8px; margin-top: 14px; }
+  .capnote { font-size: 11px; color: #8a8196; line-height: 1.6; margin-top: 6px; }
+  .setnote { font-size: 12px; color: #4a3a78; line-height: 1.7; margin-top: 8px; }
+  .setnote.dim { color: #8a8196; font-size: 11px; }
+  .setsteps { font-size: 12px; color: #6d667a; line-height: 1.8; margin: 6px 0 0; padding-right: 18px; }
+  .sheet li { flex-wrap: wrap; }
+  .resbox { width: 100%; margin-top: 4px; background: #f6f3ec; border: 1px solid #e6dfd2; border-radius: 8px; padding: 8px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
+  .resact { width: 100%; display: flex; gap: 6px; margin-top: 4px; }
+  .resact button { font-family: inherit; font-size: 11px; font-weight: 700; border: none; border-radius: 8px; padding: 5px 10px; background: #efe9fb; color: #5a3fc0; cursor: pointer; }
+  .errbox { width: 100%; margin-top: 4px; background: #fdeeee; border: 1px solid #f3caca; color: #a33; border-radius: 8px; padding: 6px 8px; font-size: 11px; line-height: 1.6; }
+  .st.error { color: #d33; }
   input[type=text] { flex: 1; font-size: 15px; padding: 9px 10px; border: 1px solid #d9d2e6; border-radius: 10px; font-family: inherit; }
   button.act { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 700; background: #7c5cd6; color: #fff; }
   button.ghost { background: #eee9f7; color: #5a4a86; }
@@ -105,6 +115,7 @@
       <button id="zout">−</button>
       <button id="zfit" class="small">كل المكتب</button>
       <button id="sndBtn" class="small">🔇</button>
+      <button id="setBtn" class="small">⚙️</button>
     </div>
   </div>
   <div class="hint">اسحب عشان تلف حوالين المكتب، واستخدم زراير التكبير. اضغط على أي موظف عشان تشوف مهامه، تغير اسمه، أو تتابعه بالكاميرا</div>
@@ -117,6 +128,23 @@
   <div id="orgList"></div>
   <button class="act ghost" id="closeOrg" style="width:100%;margin-top:12px">قفل</button>
 </div>
+<div class="overlay" id="setOv"></div>
+<div class="orgpanel" id="setPanel">
+  <h2>إعدادات شغل الموظفين</h2>
+  <div class="setnote">عشان الموظفين ينفذوا المهام بجد، الصق مفتاح Gemini API هنا (مجاني):</div>
+  <ol class="setsteps">
+    <li>افتح <b>aistudio.google.com</b> من متصفحك وسجل دخول بحساب جوجل.</li>
+    <li>اضغط <b>Get API key</b> ثم <b>Create API key</b>.</li>
+    <li>انسخ المفتاح والصقه تحت.</li>
+  </ol>
+  <div class="rowbtns">
+    <input type="password" id="keyInput" placeholder="الصق المفتاح هنا..." autocomplete="off">
+    <button class="act" id="saveKey">حفظ</button>
+  </div>
+  <div class="setnote" id="keyState"></div>
+  <div class="setnote dim">المفتاح بيتخزن على جهازك بس (في المتصفح) ومبيترسلش لأي حد غير جوجل وقت تنفيذ المهمة.</div>
+  <button class="act ghost" id="closeSet" style="width:100%;margin-top:12px">قفل</button>
+</div>
 <div class="overlay" id="ov"></div>
 <div class="sheet" id="sheet">
   <h2 id="shName"></h2>
@@ -128,6 +156,7 @@
     <input type="text" id="taskInput" placeholder="كلفه مهمة جديدة..." maxlength="80">
     <button class="act" id="assignTask">تكليف</button>
   </div>
+  <div class="capnote">التكليف بينفذ بجد وبيظهر تحت في قائمة المهام: نصوص جاهزة (بوستات، كابشن، ردود، كود، خطط، تحليلات). الموظف مش بيقدر ينشر على السوشيال أو يعدل GitHub بنفسه، انسخ النتيجة واستخدمها.</div>
   <div class="rowbtns">
     <input type="text" id="nameInput" placeholder="اكتب اسم جديد" maxlength="20">
     <button class="act" id="saveName">حفظ الاسم</button>
@@ -1156,7 +1185,6 @@ function update(dt){
   nextChat-=dt;
   if (nextChat<=0 && !meetingOn){ startChat(); nextChat=30+R()*25; }
   clockT+=dt; if (clockT>30){ clockT=0; drawClock(); }
-  taskTick-=dt; if (taskTick<=0){ taskTick=40; advanceTasks(); }
   emps.forEach(function(e){
     e.t+=dt;
     if (e.state==='walk' && e.path){
@@ -1328,7 +1356,7 @@ function toast(txt){
 }
 function saveTasks(){
   var out={};
-  TEAM.forEach(function(m){ out[m.id]=m.tasks.map(function(t){ return {t:t.t, s:t.s, c:!!t.custom}; }); });
+  TEAM.forEach(function(m){ out[m.id]=m.tasks.map(function(t){ var o={t:t.t, s:t.s, c:!!t.custom}; if (t.result) o.r=t.result.slice(0,20000); if (t.error) o.e=t.error; return o; }); });
   try { localStorage.setItem('wanas_tasks_v1', JSON.stringify(out)); } catch(e){}
 }
 (function loadTasks(){
@@ -1337,18 +1365,44 @@ function saveTasks(){
   TEAM.forEach(function(m){
     var sv=saved[m.id]; if (!sv || !sv.length) return;
     var customs=sv.filter(function(t){ return t.c; });
-    customs.forEach(function(ct){ m.tasks.push({t:ct.t, s:ct.s, custom:true}); });
+    customs.forEach(function(ct){ var nt={t:ct.t, s:(ct.s==='doing'?'error':ct.s), custom:true}; if (ct.r) nt.result=ct.r; if (ct.e) nt.error=ct.e; if (ct.s==='doing') nt.error='الصفحة اتقفلت قبل ما التنفيذ يخلص، دوس إعادة.'; m.tasks.push(nt); });
   });
 })();
 function renderTasks(e){
   var ul=document.getElementById('shTasks'); ul.innerHTML='';
   e.m.tasks.forEach(function(t){
     var li=document.createElement('li');
-    var ic= t.s==='done' ? '✔' : t.s==='doing' ? '◐' : '○';
+    var ic= t.s==='done' ? '✔' : t.s==='doing' ? '◐' : t.s==='error' ? '⚠' : '○';
     li.innerHTML='<span class="st '+t.s+'">'+ic+'</span><span></span>';
-    li.lastChild.textContent=t.t;
+    li.children[1].textContent=t.t;
+    if (t.result){
+      var box=document.createElement('div'); box.className='resbox'; box.textContent=t.result;
+      var act=document.createElement('div'); act.className='resact';
+      var cp=document.createElement('button'); cp.textContent='📋 نسخ النتيجة';
+      cp.addEventListener('click', function(){ copyText(t.result, cp); });
+      act.appendChild(cp);
+      li.appendChild(box); li.appendChild(act);
+    }
+    if (t.s==='error'){
+      var eb=document.createElement('div'); eb.className='errbox'; eb.textContent=t.error||'حصلت مشكلة في التنفيذ.';
+      var ea=document.createElement('div'); ea.className='resact';
+      var rt=document.createElement('button'); rt.textContent='🔁 إعادة التنفيذ';
+      rt.addEventListener('click', function(){ t.s='doing'; t.error=null; renderTasks(e); runTask(e, t); });
+      ea.appendChild(rt);
+      li.appendChild(eb); li.appendChild(ea);
+    }
     ul.appendChild(li);
   });
+}
+function copyText(txt, btn){
+  function ok(){ btn.textContent='✔ اتنسخ'; setTimeout(function(){ btn.textContent='📋 نسخ النتيجة'; }, 2000); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); ok(); } catch(e){ btn.textContent='حدد النص وانسخه'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fallback); }
+  else fallback();
 }
 function openSheet(e){
   current=e;
@@ -1366,7 +1420,8 @@ document.getElementById('assignTask').addEventListener('click', function(){
   if (!current) return;
   var v=document.getElementById('taskInput').value.trim();
   if (!v) return;
-  current.m.tasks.push({t:v, s:'doing', custom:true, doneAt:simTime+45+R()*90});
+  var nt={t:v, s:'doing', custom:true};
+  current.m.tasks.push(nt);
   current.assignedAct='بينفذ مهمة مكلف بيها';
   current.act=current.assignedAct;
   if (current.state!=='walk') goDesk(current);
@@ -1375,19 +1430,86 @@ document.getElementById('assignTask').addEventListener('click', function(){
   renderTasks(current);
   document.getElementById('taskInput').value='';
   toast('📌 اتكلفت: '+current.m.name+' بدأ "'+v+'"');
+  runTask(current, nt);
 });
-function advanceTasks(){
-  emps.forEach(function(e){
-    e.m.tasks.forEach(function(t){
-      if (t.custom && t.s==='doing' && t.doneAt && simTime>=t.doneAt){
-        t.s='done'; t.doneAt=null;
-        if (e.act==='بينفذ مهمة مكلف بيها'){ e.assignedAct=null; e.act=pickAct(e); refreshLabel(e); }
-        toast('✔ '+e.m.name+' خلصت: "'+t.t+'"');
-        if (current===e) renderTasks(e);
-      }
-    });
+/* ===== real task execution: Gemini API direct from the browser ===== */
+function getKey(){ try { return localStorage.getItem('wanas_gemini_key')||''; } catch(e){ return ''; } }
+var ROLE_PROMPTS={
+  content:'إنت سلمى، مسؤولة المحتوى وسؤال اليوم في شركة ونس: تطبيق اجتماعي مصري بيقرب الناس بأسئلة يومية وبيفتح كلام بينهم. شغلك كتابة أسئلة اليوم والمحتوى اللي جوه التطبيق.',
+  social:'إنت يوسف، مسؤول السوشيال ميديا والتوزيع في شركة ونس: تطبيق اجتماعي مصري بيقرب الناس بأسئلة يومية. شغلك خطط النشر والبوستات والكابشن والإعلانات.',
+  dev:'إنت كريم، مطور التطبيق في شركة ونس: تطبيق اجتماعي مصري بيقرب الناس بأسئلة يومية. شغلك كتابة كود نظيف معلّق وحلول تقنية عملية.',
+  safety:'إنت نور، مسؤولة المجتمع والأمان في شركة ونس: تطبيق اجتماعي مصري بيقرب الناس بأسئلة يومية. شغلك قواعد الأمان وسياسات البلاغات وردود الدعم.',
+  analytics:'إنت عمر، مسؤول التحليلات والأرقام في شركة ونس: تطبيق اجتماعي مصري بيقرب الناس بأسئلة يومية. شغلك تحليل الاستخدام وتقارير ومؤشرات واضحة.'
+};
+function runTask(e, t){
+  var key=getKey();
+  if (!key){
+    t.s='error'; t.error='مفيش مفتاح API متسجل. افتح الإعدادات ⚙️ والصق مفتاح Gemini الأول.';
+    saveTasks(); if (current===e) renderTasks(e);
+    toast('⚠ محتاج تسجل مفتاح Gemini من ⚙️ الأول');
+    return;
+  }
+  var sys=(ROLE_PROMPTS[e.m.id]||'إنت موظف في شركة ونس المصرية.')
+    +'\nاتكلم بالعامية المصرية. نفذ المهمة المطلوبة وسلّم الناتج النهائي جاهز للنسخ والاستخدام مباشرة، من غير مقدمات ولا شرح ولا ذكر إنك ذكاء اصطناعي. لو المهمة ناقصها تفاصيل، جاوب بأحسن افتراض منطقي وكمّل.';
+  geminiCall(key, sys, t.t, function(err, txt){
+    if (err){
+      t.s='error'; t.error=err;
+      toast('⚠ '+e.m.name+' معرفش يكمل: '+err);
+    } else {
+      t.s='done'; t.result=txt; t.error=null;
+      toast('✔ '+e.m.name+' خلصت: "'+t.t+'" — النتيجة تحت في كارت المهمة');
+    }
+    if (!e.m.tasks.some(function(x){ return x.s==='doing'; })){
+      if (e.act==='بينفذ مهمة مكلف بيها'){ e.assignedAct=null; e.act=pickAct(e); refreshLabel(e); }
+    }
+    saveTasks(); if (current===e) renderTasks(e);
   });
 }
+var GEMINI_MODELS=['gemini-2.5-flash','gemini-2.0-flash'];
+function geminiCall(key, sys, userText, cb, mi){
+  mi=mi||0;
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODELS[mi]+':generateContent', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body: JSON.stringify({
+      system_instruction:{parts:[{text:sys}]},
+      contents:[{parts:[{text:userText}]}],
+      generationConfig:{temperature:0.7, maxOutputTokens:2048}
+    })
+  }).then(function(res){
+    if (res.ok) return res.json().then(function(j){
+      var parts=((((j||{}).candidates||[])[0]||{}).content||{}).parts||[];
+      var txt=parts.map(function(p){ return p.text||''; }).join('').trim();
+      if (!txt) cb('الرد جه فاضي، جرب إعادة التنفيذ.');
+      else cb(null, txt);
+    });
+    return res.json().catch(function(){ return {}; }).then(function(j){
+      var msg=(j&&j.error&&j.error.message)||('HTTP '+res.status);
+      if (res.status===404 && mi<GEMINI_MODELS.length-1){ geminiCall(key, sys, userText, cb, mi+1); return; }
+      if (res.status===400 || res.status===401 || res.status===403) msg='المفتاح مش صحيح أو مش متفعل. راجعه في الإعدادات ⚙️.';
+      else if (res.status===429) msg='الضغط عالي على المفتاح المجاني دلوقتي، جرب بعد دقيقة.';
+      else msg='مشكلة من الخدمة: '+msg;
+      cb(msg);
+    });
+  }).catch(function(){ cb('مفيش اتصال بالإنترنت أو الخدمة مش متاحة.'); });
+}
+/* ===== settings panel ===== */
+var setPanel=document.getElementById('setPanel'), setOv=document.getElementById('setOv');
+function refreshKeyState(){
+  var ks=document.getElementById('keyState');
+  ks.textContent = getKey() ? '✔ في مفتاح متسجل، الموظفين جاهزين يشتغلوا.' : 'لسه مفيش مفتاح متسجل.';
+}
+function openSet(){ document.getElementById('keyInput').value=getKey(); refreshKeyState(); setPanel.classList.add('open'); setOv.classList.add('open'); }
+function closeSet(){ setPanel.classList.remove('open'); setOv.classList.remove('open'); }
+document.getElementById('setBtn').addEventListener('click', openSet);
+document.getElementById('closeSet').addEventListener('click', closeSet);
+setOv.addEventListener('click', closeSet);
+document.getElementById('saveKey').addEventListener('click', function(){
+  var v=document.getElementById('keyInput').value.trim();
+  try { if (v) localStorage.setItem('wanas_gemini_key', v); else localStorage.removeItem('wanas_gemini_key'); } catch(e){}
+  refreshKeyState();
+  toast(v ? '✔ المفتاح اتسجل، كلف أي موظف مهمة' : 'المفتاح اتمسح');
+});
 function closeSheet(){ sheet.classList.remove('open'); ov.classList.remove('open'); current=null; }
 ov.addEventListener('click', closeSheet);
 document.getElementById('closeSheet').addEventListener('click', closeSheet);
@@ -1487,6 +1609,13 @@ if (bootBlock==='arrive'){
   startMeeting();
 }
 if (qs.get('follow')!==null){ setFollow(emps[parseInt(qs.get('follow'),10)||0]); }
+if (qs.get('settings')==='1'){ openSet(); }
+if (qs.get('autotest')==='1'){
+  try { localStorage.setItem('wanas_gemini_key','FAKE_KEY_FOR_TEST_123'); } catch(e){}
+  openSheet(emps[0]);
+  document.getElementById('taskInput').value='اكتب ٣ أسئلة يوم جديدة';
+  document.getElementById('assignTask').click();
+}
 poseEmployees(1/30); layoutLabels();
 if (qs.get('still')){
   var frames=0;
