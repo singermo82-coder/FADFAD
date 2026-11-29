@@ -622,14 +622,19 @@ function bump(){const s=stk(),t=day();if(s.last==t)return;s.n=s.last==day(-1)?s.
 function flame(){const s=stk(),on=s.last==day()||s.last==day(-1),f=$("#fl");f.className=s.last==day()?"":"z";f.innerHTML=`<span class="em">🔥</span>${on?s.n:0}`;f.title=s.last==day()?"سلسلة أيامك":"اكتب أو فضفض النهاردة وكمّل سلسلتك"}
 // share card
 function wrap(c,t,w){const out=[];let l="";for(const wd of t.split(" ")){const x=l?l+" "+wd:wd;if(c.measureText(x).width>w&&l){out.push(l);l=wd}else l=x}if(l)out.push(l);return out}
-async function card({kicker,title,sub}){const W=1080,Hh=1350,cv=document.createElement("canvas");cv.width=W;cv.height=Hh;const c=cv.getContext("2d");
+async function card({kicker,title,sub,q}){const W=1080,Hh=1350,cv=document.createElement("canvas");cv.width=W;cv.height=Hh;const c=cv.getContext("2d");
  const g=c.createLinearGradient(0,0,W,Hh);g.addColorStop(0,"#4a35c8");g.addColorStop(.55,"#9a4fe0");g.addColorStop(1,"#e06aa8");c.fillStyle=g;c.fillRect(0,0,W,Hh);
  c.fillStyle="#ffffff22";c.beginPath();c.arc(120,160,260,0,7);c.fill();c.beginPath();c.arc(980,1200,320,0,7);c.fill();
  for(let i=0;i<40;i++){c.fillStyle=`rgba(255,255,255,${.2+Math.random()*.5})`;c.beginPath();c.arc(Math.random()*W,Math.random()*Hh,1+Math.random()*3,0,7);c.fill()}
  c.fillStyle="#fff6c8";c.beginPath();c.arc(540,190,70,0,7);c.fill();c.fillStyle="#7a45d8";c.beginPath();c.arc(575,170,62,0,7);c.fill();
  c.direction="rtl";c.textAlign="center";c.fillStyle="#fff";const F='Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif';
  c.font=`bold 40px ${F}`;c.fillStyle="#ffe3c8";c.fillText(kicker,540,370);
- c.fillStyle="#fff";c.font=`bold 74px ${F}`;let y=520;for(const ln of wrap(c,title,860).slice(0,6)){c.fillText(ln,540,y);y+=108}
+ c.fillStyle="#fff";let y=520;
+ if(q){let sz=66,ls,lh;for(;sz>=34;sz-=4){c.font=`bold ${sz}px ${F}`;ls=wrap(c,title,880);lh=Math.round(sz*1.5);if(ls.length*lh<=560)break}
+  const mx=Math.max(1,Math.floor(560/lh));if(ls.length>mx){ls=ls.slice(0,mx);ls[mx-1]=ls[mx-1].replace(/\s*\S*$/,"")+"…"}
+  c.fillStyle="#ffffff40";c.font=`bold 150px Georgia,serif`;c.fillText("\u201D",540,470);c.fillStyle="#fff";c.font=`bold ${sz}px ${F}`;
+  y=500+Math.max(0,(560-ls.length*lh)/2)+sz*.6;for(const ln of ls){c.fillText(ln,540,y);y+=lh}y-=lh-60}
+ else{c.font=`bold 74px ${F}`;for(const ln of wrap(c,title,860).slice(0,6)){c.fillText(ln,540,y);y+=108}}
  if(sub){c.font=`46px ${F}`;c.fillStyle="#ffffffdd";y+=30;for(const ln of wrap(c,sub,820).slice(0,3)){c.fillText(ln,540,y);y+=70}}
  c.fillStyle="#ffffff26";const bw=560,bx=(W-bw)/2;c.beginPath();c.roundRect?c.roundRect(bx,1130,bw,100,50):c.rect(bx,1130,bw,100);c.fill();
  c.fillStyle="#fff";c.font=`bold 50px ${F}`;c.fillText("ونس",540,1196);c.font=`28px ${F}`;c.fillStyle="#ffffffcc";c.fillText("اكتب من غير اسم",540,1270);
@@ -667,7 +672,7 @@ async function render(){const ae=document.activeElement;if(ae&&ae.matches("#feed
  return`<article class="card" style="--cc:${CCOL(p.category)||"#8b7cf6"};animation-delay:${Math.min(i,6)*50}ms" data-id="${p.id}"><div class="ph">${av(p.alias,"",p.avatar)}<div><b>${esc(p.alias)}</b>${vb(p.alias)}${isAdm()?`<span class="adm"><button data-a="aed">✏️</button><button data-a="adel">🗑</button><button data-a="aban">🚫</button></span>`:""}<span class="m">${ago(p.created_at)}${isFinite(new Date(p.expires_at))?" · يختفي بعد "+left(p.expires_at):""}</span></div>
  <div class="tg"><span class="b">${esc(p.category)}</span><span class="b ${p.intent=="advice"?"adv":"vnt"}">${p.intent=="advice"?"عايز نصيحة":"عايز يفضفض بس"}</span></div></div>
  <p class="body">${esc(p.body)}</p><div class="rx">${Object.keys(KINDS).map(k=>{const n=D.r.filter(r=>r.post_id==p.id&&r.kind==k),on=D.mine.has(p.id+"|"+k);
- return`<button class="pill em ${on?"on":""}" data-k="${k}" data-on="${on?1:0}">${KINDS[k]}${n.length?" · "+n.length:""}</button>`}).join("")}<button class="pill rp" data-a="rep">🚩 بلاغ</button></div>
+ return`<button class="pill em ${on?"on":""}" data-k="${k}" data-on="${on?1:0}">${KINDS[k]}${n.length?" · "+n.length:""}</button>`}).join("")}<button class="pill" data-a="shr">📤 شارك</button><button class="pill rp" data-a="rep">🚩 بلاغ</button></div>
  <div class="sr">${SRP.map((m,i)=>{const n=srr.filter(c=>String(c.body).trim()==m).length,on=SRL().includes(p.id+"|"+i);return`<button class="${on?"on":""}" data-pr="${i}">${m}${n?`<b>${n}</b>`:""}</button>`}).join("")}</div>
  <div class="cm">${!open[p.id]&&cs.length>2?`<button class="more" data-a="tg">عرض كل ${cs.length} ردود</button>`:""}
  ${sh.map(c=>`<div class="c">${av(c.alias,"",c.avatar)}<div><small>${esc(c.alias)}${vb(c.alias)}</small>${esc(c.body)}${hpBtn(c)}${CLOUD&&!(prof&&String(c.alias).toLowerCase()==prof.username.toLowerCase())?`<button class="ax" data-a="crep" data-cid="${c.id}" title="بلّغ عن الرد" style="margin-inline-start:6px;background:none;color:var(--mut);font-size:12px">🚩</button>`:""}</div>${isAdm()?`<span class="adm" data-cid="${c.id}"><button class="ax" data-a="ced">✏️</button><button class="ax" data-a="cdel">🗑</button><button class="ax" data-a="cban">🚫</button></span>`:""}</div>`).join("")}
@@ -679,6 +684,7 @@ async function render(){const ae=document.activeElement;if(ae&&ae.matches("#feed
  $("#stats").innerHTML=`<span>🟢 <b id="lvn">${window.__live==null?"–":window.__live}</b> متواجدين دلوقتي</span><span>🤝 <b>${D.r.length}</b> دعم</span><span>💬 <b>${D.c.length}</b> رد</span>`}
 $("#feed").onclick=async e=>{const t=e.target.closest("button"),c=t&&t.closest(".card");if(!c||busy||t.dataset.open!==undefined)return;if(t.closest(".c")&&t.dataset.cid===undefined&&!t.dataset.a)return;const id=c.dataset.id;busy=1;
  try{if(["aed","adel","aban","ced","cdel","cban"].includes(t.dataset.a)){await adminFeed(t,id)}
+ else if(t.dataset.a=="shr"){const p=D.p.find(x=>String(x.id)==String(id));if(p)await share({kicker:`${CIC(p.category)} ${p.category} · اعتراف مجهول`,title:p.body,sub:"",q:1})}
  else if(t.dataset.a!="tg"&&need()){busy=0;return}
  else if(t.dataset.k){if(t.dataset.on!="1"){const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top,{same:["🤝","✨"],hug:["🤗","💜","💗"],tip:["💡","✨"],feel:["🤍","💗","✨"]}[t.dataset.k],7)}await API.react(id,t.dataset.k,t.dataset.on=="1");window.pushAsk&&setTimeout(pushAsk,800)}
  else if(t.dataset.pr!==undefined){const i=+t.dataset.pr,k=id+"|"+i;if(SRL().includes(k)){toast("ردك وصل قبل كده 💜")}else{const q=ident(id);await API.comment({post_id:id,body:SRP[i],alias:q.alias,avatar:q.avatar,device_id:dev});const l=SRL();l.push(k);localStorage.srl=JSON.stringify(l);bump();toast("وصّلنا ردك 💜");window.pushAsk&&setTimeout(pushAsk,800)}}
