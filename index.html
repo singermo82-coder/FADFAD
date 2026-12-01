@@ -471,7 +471,39 @@ html.mobile .hs .calm{display:none}
 html[data-adm] #stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px;order:0}
 html[data-adm] #stats span{display:block;text-align:center;white-space:nowrap;border-radius:12px;padding:6px 2px;font-size:11px;line-height:1.4;background:linear-gradient(135deg,#2b2160,#1d1939);border:1px solid #e9b94f88;color:var(--tx);cursor:pointer}
 html[data-adm] #stats b{color:#ffd27a;font-size:15px}
-html.xs[data-adm] #stats span{font-size:10px;padding:5px 1px}</style></head><body>
+html.xs[data-adm] #stats span{font-size:10px;padding:5px 1px}</style><style id="mt-calm-top">
+/* calm (wellbeing) panel back near the top on phones, compact, posts stay right under it */
+html.mobile #home.on{display:flex;flex-direction:column;gap:10px}
+html.mobile #home>.hg{display:contents}
+html.mobile #home .mth{order:1}
+html.mobile #home .hh{order:2}
+html.mobile #home #calm{order:3;margin:0!important;border-radius:20px!important;min-height:0!important}
+html.mobile #home .hf{order:4}
+html.mobile #home .mt-more{order:5}
+html.mobile #home #dq{order:6}
+html.mobile #home #mdc{order:7}
+html.mobile #home #mode{order:8}
+html.mobile #home #tstrip{display:contents}
+html.mobile #home #stats{order:0;margin:0!important}
+html.mobile #home #sc{order:9;margin:0!important}
+html.mobile #home #calm .cin{padding:11px 13px!important;gap:4px!important}
+html.mobile #home #calm .cg{font-size:16px!important;line-height:1.35!important}
+html.mobile #home #calm .cq,html.mobile #home #calm[data-mood] .cq{display:none!important}
+html.mobile #home #calm .cbs{gap:5px!important;margin-top:5px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.mobile #home #calm .cbs::-webkit-scrollbar{display:none}
+html.mobile #home #calm .cb{padding:4px 9px!important;font-size:11px!important;min-height:27px!important;line-height:1.15!important;margin:0!important;flex:none!important;white-space:nowrap!important}
+html.mobile #home #calm .wt{margin-top:4px!important;padding-top:5px!important;gap:5px!important}
+html.mobile #home #calm .wtl{width:auto!important;font-size:11px!important;flex:none!important;margin:0!important}
+html.mobile #home #calm .wtc{padding:3px 9px!important;font-size:11px!important;min-height:26px!important;line-height:1.15!important}
+html.mobile #home #calm #cRec{padding:5px 12px!important;font-size:12.5px!important;margin-top:6px!important;min-height:0!important}
+html.mobile #home #calm #cRec small{font-size:10px!important}
+html.xs #home #calm .wtl{font-size:10.5px!important}
+/* bigger real logo in header */
+html.mobile .logo .lt .wlA{width:92px!important;filter:drop-shadow(0 2px 10px #b79cffcc)!important}
+html.mobile .logo .lt .wlE{width:66px!important;margin-top:1px!important}
+html.xs .logo .lt .wlA{width:84px!important}html.xs .logo .lt .wlE{width:60px!important}
+html:not(.mobile) .logo .lt .wlA{width:88px!important}html:not(.mobile) .logo .lt .wlE{width:64px!important}
+</style></head><body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="sl1" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#efe6ff"/><stop offset=".5" stop-color="#b79cff"/><stop offset="1" stop-color="#5a3fb0"/></radialGradient><radialGradient id="sl2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2994a"/></radialGradient><radialGradient id="sl3"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="66" cy="76" r="52" fill="url(#sl3)"/><circle class="sp1" cx="42" cy="76" r="27" fill="url(#sl1)"/><circle class="sp2" cx="84" cy="80" r="21.5" fill="url(#sl2)"/><circle class="pt" cx="36" cy="46" r="3" fill="#e6d9ff"/><circle class="pt" cx="44" cy="40" r="2.4" fill="#e6d9ff"/><circle class="pt" cx="30" cy="42" r="2" fill="#e6d9ff"/><circle class="pt" cx="40" cy="50" r="2.6" fill="#e6d9ff"/><circle cx="100" cy="15" r="9" fill="#ffe9a8"/></svg><div class="sn"><svg class="wlA" viewBox="12 0 330 150" role="img" aria-label="ونس"><defs><linearGradient id="wlg1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#dccfff"/><stop offset="1" stop-color="#a68cff"/></linearGradient><radialGradient id="wlo11" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#efe6ff"/><stop offset=".5" stop-color="#b79cff"/><stop offset="1" stop-color="#5a3fb0"/></radialGradient><radialGradient id="wlo21" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2994a"/></radialGradient></defs><g fill="none" stroke="url(#wlg1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M290 62C290 48 280 40 268 40C254 40 246 50 246 62C246 75 256 84 268 84C282 84 290 76 290 88C290 104 278 114 262 118"/></g><path fill="url(#wlg1)" d="M223 95.1Q218.9 100 210 100H204.9V89.5H206.9Q212.5 89.5 215 87Q217.8 84.2 217.8 78.2V65.8H228.3V78.2Q228.3 88.8 223 95.1Z M140.6 89.7Q145.1 89.8 147.8 82.7Q149.9 77.3 149.9 65.8H160.4Q160.4 77.5 161.5 80.3Q165.1 90 171.4 90Q179.5 90 179.5 74V57.2H190V76.7Q190 82.3 194.7 87Q197.2 89.5 202.9 89.5H207.1V100H199.7Q191.5 100 184.7 94.5Q180.9 99.7 174.7 101.1Q172.5 101.7 170.7 101.7Q166.6 101.7 163.8 100.2Q156 96.2 155 89.2Q152.2 98.3 146.8 100Q143.1 101.1 139.9 101Q132.1 100.9 129.9 97.5Q128.5 107.7 123.7 113.8Q116.2 123.5 105.2 127Q100.6 128.5 93.8 128.5Q86.5 128.4 80.3 126.8Q64.6 122.8 64.6 104.1Q64.6 90.1 70.6 79.8H81.1Q74.9 91.6 75 104.1Q75 114.3 83.4 116.5Q88.8 117.8 93.4 117.8Q99 117.8 104.4 115.7Q111.3 113 116.7 104Q120.3 97.8 120.3 89.7Q120.2 82.6 119.3 79.1L115.7 65.8H126.1L128.2 74.7Q129.1 78.9 130.7 82.3Q134 89.5 140.6 89.7Z"/><circle cx="268" cy="62" r="8.5" fill="url(#wlo11)"/><circle cx="223.0" cy="47.3" r="5.2" fill="#fff"/><circle cx="72" cy="78" r="8.5" fill="url(#wlo21)"/></svg></div><div class="se"><svg class="wlE" viewBox="-4 -2 250 40" role="img" aria-label="WANAS"><g fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4L16 32L28 8L40 32L52 4"/><path d="M70 32L84 4L98 32"/><path d="M116 32V4L142 32V4"/><path d="M160 32L174 4L188 32"/><path d="M236 8C236 2 212 0 212 11C212 22 236 14 236 26C236 36 212 36 210 28"/></g><circle cx="84" cy="22" r="3.4" fill="#ffd27a"/><circle cx="174" cy="22" r="3.4" fill="#b79cff"/></svg></div><div class="sg"><i></i><span>فضفضة مجهولة، بهدوء وأمان</span><i></i></div></div><script>try{var sp=document.getElementById("splash");if(sessionStorage.wsp)sp.remove();else{sessionStorage.wsp=1;setTimeout(function(){sp.remove()},2800)}}catch(e){}</script>
 <div id="stars"></div><header><div class="hd"><a class="logo" href="./" aria-label="ونس">
 <svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="wl1" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#efe6ff"/><stop offset=".5" stop-color="#b79cff"/><stop offset="1" stop-color="#5a3fb0"/></radialGradient><radialGradient id="wl2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2994a"/></radialGradient><radialGradient id="wl3"><stop offset="0" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="27" cy="30" r="21" fill="url(#wl3)"/><circle class="o1" cx="16" cy="30" r="12" fill="url(#wl1)"/><circle class="o2" cx="33" cy="31" r="9.5" fill="url(#wl2)"/><circle class="o3" cx="40" cy="8" r="3.4" fill="#ffe9a8"/></svg>
