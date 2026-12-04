@@ -792,7 +792,7 @@ async function render(){const ae=document.activeElement;if(ae&&ae.matches("#feed
 <text class="tw" x="140" y="42" font-size="18" fill="#fff" font-weight="700">z</text><text class="tw" style="animation-delay:.8s" x="156" y="26" font-size="24" fill="#fff" font-weight="700">Z</text><path class="tw" d="M30 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg><b>الدنيا هادية هنا... لسه</b>كن أول واحد يفضفض النهاردة. اسمك مستخدمش، ومحدش هيعرفك.<br><button data-open>✍️ احكي أول حكاية</button></div>`;
  $$("#feed input[data-in]").forEach(i=>{if(drafts[i.dataset.in])i.value=drafts[i.dataset.in]});
  renderDaily();
- $("#stats").innerHTML=`<span>🟢 <b id="lvn">${window.__live==null?"–":window.__live}</b> متواجدين</span><span>📝 <b>${D.p.length}</b> بوست</span><span>💬 <b>${D.c.length}</b> رد</span><span>🤝 <b>${D.r.length}</b> دعم</span>`}
+ $("#stats").innerHTML=`<span>🟢 <b id="lvn">${window.__live==null?"–":window.__live}</b> أعضاء متواجدين</span><span>📝 <b>${D.p.length}</b> بوست</span><span>💬 <b>${D.c.length}</b> رد</span><span>🤝 <b>${D.r.length}</b> دعم</span>`}
 $("#feed").onclick=async e=>{const t=e.target.closest("button"),c=t&&t.closest(".card");if(!c||busy||t.dataset.open!==undefined)return;if(t.closest(".c")&&t.dataset.cid===undefined&&!t.dataset.a)return;const id=c.dataset.id;busy=1;
  try{if(["aed","adel","aban","ced","cdel","cban"].includes(t.dataset.a)){await adminFeed(t,id)}
  else if(t.dataset.a=="shr"){const p=D.p.find(x=>String(x.id)==String(id));if(p)await share({kicker:`${CIC(p.category)} ${p.category} · اعتراف مجهول`,title:p.body,sub:"",q:1})}
@@ -1429,7 +1429,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-qr]");if(!
 sync()})();</script><script id="mt-admstats-js">(function(){const s=document.getElementById("stats"),h=document.getElementById("home"),R=document.documentElement;if(!s||!h)return;h.insertBefore(s,h.firstChild);
 const ok=()=>{try{return isAdm()||!!(prof&&String(prof.username||"").toLowerCase()=="neno82")}catch(e){return false}};
 function sync(){try{const on=ok();R.toggleAttribute("data-adm",on);if(!on)return;const d=(typeof D!="undefined"&&D)||{},n=x=>Array.isArray(x)?x.length:"–",lv=window.__live==null?"–":window.__live;
- const html=`<span>🟢 <b id="lvn">${lv}</b> متواجدين</span><span>📝 <b>${n(d.p)}</b> بوست</span><span>💬 <b>${n(d.c)}</b> رد</span><span>🤝 <b>${n(d.r)}</b> دعم</span>`;if(s.innerHTML!==html)s.innerHTML=html}catch(e){}}
+ const html=`<span>🟢 <b id="lvn">${lv}</b> أعضاء متواجدين</span><span>📝 <b>${n(d.p)}</b> بوست</span><span>💬 <b>${n(d.c)}</b> رد</span><span>🤝 <b>${n(d.r)}</b> دعم</span>`;if(s.innerHTML!==html)s.innerHTML=html}catch(e){}}
 s.addEventListener("click",e=>{if(!ok()||!e.target.closest("span"))return;admTab="on";view("adminv")});
 sync();setInterval(sync,2500);addEventListener("resize",()=>setTimeout(sync,200));addEventListener("orientationchange",()=>setTimeout(sync,400));addEventListener("load",()=>setTimeout(sync,600));document.addEventListener("visibilitychange",sync);window.__admSync=sync})();</script><style id="wn-back-css">
 #wnBan{margin:0 0 8px;order:0}
@@ -1545,26 +1545,75 @@ header{background:#171b33d9!important}
 #wnWel .moods .em{font-size:21px!important;font-style:normal}
 .mth{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(min-width:900px){#wnWel{padding:12px 18px}#wnWel h2{font-size:18px}#wnWel .moods>*{width:42px;height:42px}}
-#wnTop #dq{order:0!important;margin:0!important}
-#wnTop .dq{background:linear-gradient(135deg,#3a2f78,#5a3489 60%,#84407f)!important;border:1px solid #ffffff2e!important;box-shadow:0 14px 36px #0b0d2080,inset 0 1px 0 #ffffff22!important;padding:14px 16px!important;border-radius:22px!important}
-#wnTop .dq .k{font-size:12.5px!important;background:#ffd27a2b!important;color:#ffe3b8!important}
-#wnTop .dq h2{font-size:17px!important;line-height:1.55!important}
-#wnTop .dq .xp{padding:10px 20px!important;font-size:15px!important;box-shadow:0 8px 20px #ff8aa555}
+#home #dq{order:0!important;margin:0!important}
+#home .dq{background:linear-gradient(135deg,#3a2f78,#5a3489 60%,#84407f)!important;border:1px solid #ffffff2e!important;box-shadow:0 14px 36px #0b0d2080,inset 0 1px 0 #ffffff22!important;padding:14px 16px!important;border-radius:22px!important}
+#home .dq .k{font-size:12.5px!important;background:#ffd27a2b!important;color:#ffe3b8!important}
+#home .dq h2{font-size:17px!important;line-height:1.55!important}
+#home .dq .xp{padding:10px 20px!important;font-size:15px!important;box-shadow:0 8px 20px #ff8aa555}
 #home .hero{margin-top:2px}
 #home .hero h1{font-size:25px}
 .wrap{gap:14px}
-@media(min-width:900px){#wnTop .dq h2{font-size:19px!important}}
+@media(min-width:900px){#home .dq h2{font-size:19px!important}}
+
+#wnStrip{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px;min-height:88px;-webkit-overflow-scrolling:touch}
+#wnStrip::-webkit-scrollbar{display:none}
+#wnStrip .mth{display:contents!important}
+#wnStrip .mth button{flex:none!important;width:68px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:grid!important;justify-items:center!important;align-content:start!important;gap:5px!important;border-radius:0!important}
+#wnStrip .mth button i{width:54px!important;height:54px!important;font-size:25px!important;border-radius:50%!important;background:color-mix(in srgb,var(--tc) 26%,#1b2040)!important;box-shadow:0 0 0 2px #1b2040,0 0 0 4px var(--tc)!important}
+#wnStrip .mth button b{font-size:11px!important;font-weight:700!important;line-height:1.25;max-width:68px;text-align:center;white-space:normal}
+#wnStrip .wsep{flex:none;width:1px;height:54px;background:#ffffff2e;margin:0 2px}
+#wnStrip .wi{flex:none;width:60px;display:grid;justify-items:center;gap:5px;color:inherit;background:none;border:0;padding:0}
+#wnStrip .wi .av{width:54px!important;height:54px!important;font-size:25px!important;margin:0;box-shadow:0 0 0 2px #1b2040,0 0 0 4px #6fe0b0aa!important}
+#wnStrip .wi small,#wnStrip .wi b{font-size:11px;font-weight:700;color:var(--mut);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+#wnStrip .wl i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#6fe0b01f;font-style:normal;font-size:20px;box-shadow:0 0 0 2px #1b2040,0 0 0 4px #6fe0b0aa}
+#wnTop{gap:8px}
+/* ===== phone: feed first ===== */
+html.mobile #home.on{display:flex!important;flex-direction:column;gap:10px}
+html.mobile #home .hf,html.mobile #home #feed{display:contents!important}
+html.mobile #home #wnBan{order:-30!important}
+html.mobile #home #wnTop{order:-25!important}
+html.mobile #home #tstrip{order:-20!important}
+html.mobile:not([data-adm]) #home #tstrip{display:none!important}
+html.mobile #home .chips{order:-10!important;margin:0!important;padding:0 0 2px!important;min-height:0!important;height:auto!important}
+html.mobile #feed>.card,html.mobile #feed>.empty{order:200!important;margin:0!important}
+html.mobile #feed>.card:nth-child(1){order:100!important}
+html.mobile #home #wnr{order:105!important}
+html.mobile #feed>.card:nth-child(2){order:120!important}
+html.mobile #home #dq{order:110!important;margin:0!important}
+html.mobile #feed>.card:nth-child(3){order:130!important}
+html.mobile #home #calm{order:150!important;margin:0!important}
+html.mobile #home .hh{order:160!important}
+html.mobile #home .mt-more{order:240!important}
+html.mobile #home .funrow{order:250!important}
+html.mobile #home .hs{display:contents!important}
+
+/* slim daily-question band */
+html.mobile #home #dq .dq{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:2px 10px!important;padding:8px 12px!important;border-radius:16px!important;margin:0!important}
+html.mobile #home #dq .dq .k{display:none!important}
+html.mobile #home #dq .dq h2{grid-column:1!important;font-size:15px!important;line-height:1.5!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.mobile #home #dq .dq h2:before{content:"💭 ";font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+html.mobile #home #dq .dq .xp{grid-column:2!important;padding:7px 14px!important;font-size:13px!important;box-shadow:none!important;white-space:nowrap}
+html.mobile #home #dq .dq.open h2{-webkit-line-clamp:unset;display:block}
+html.mobile #home #dq .dq:before{display:none}
 </style>
 <script id="wnRDj">(function(){try{const h=document.getElementById("home");if(!h||document.getElementById("wnTop"))return;
 const top=document.createElement("div");top.id="wnTop";
 const w=document.createElement("section");w.id="wnWel";w.setAttribute("aria-label","أهلاً بيك في ونس");
 let nm="";try{nm=(prof&&prof.username)||""}catch(e){}
 w.innerHTML='<div class="wh"><h2></h2></div>';
-w.querySelector("h2").textContent=nm?("أهلًا بيك يا "+nm+" 💜"):"أهلًا بيك في ونس 💜";
-top.appendChild(w);h.insertBefore(top,h.firstChild);
-const mv=()=>{const m=document.getElementById("mdc"),d=document.getElementById("dq");if(m&&m.parentNode!==w)w.appendChild(m);if(d&&d.parentNode!==top)top.appendChild(d)};
+w.querySelector("h2").textContent="أهلًا بيك 💜";
+const strip=document.createElement("div");strip.id="wnStrip";const mt=document.getElementById("mth");if(mt){const t0=mt.querySelector('[data-mt="dqgo"]');if(t0)t0.remove();strip.appendChild(mt)}
+const who=document.createElement("span");who.style.display="contents";strip.appendChild(who);
+top.appendChild(w);top.appendChild(strip);h.insertBefore(top,h.firstChild);
+let lastW="";const paintW=()=>{try{if(typeof D=="undefined"||!D||!D.p)return;const now=Date.now(),L=[...D.p,...D.c].filter(x=>x&&x.alias&&x.created_at).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));const seen=new Set(),U=[];for(const x of L){const k=String(x.alias).toLowerCase();if(seen.has(k))continue;seen.add(k);U.push(x);if(U.length>=8)break}
+const k=U.map(x=>x.alias).join("|");if(k===lastW)return;lastW=k;if(!U.length){who.innerHTML="";return}
+who.innerHTML='<span class="wsep"></span><span class="wi wl"><i>🟢</i><b>نشطين مؤخرًا</b></span>'+U.map(x=>'<span class="wi">'+av(x.alias,"",x.avatar)+'<small>'+String(x.alias).replace(/[&<>"]/g,"")+'</small></span>').join("")}catch(e){}};
+setInterval(paintW,2500);setTimeout(paintW,1200);
+let dq0=null;const mob=()=>document.documentElement.classList.contains("mobile");
+const mv=()=>{const m=document.getElementById("mdc"),d=document.getElementById("dq");if(m&&m.parentNode!==w)w.appendChild(m);
+if(d){if(!dq0)dq0={p:d.parentNode,n:d.nextSibling};if(mob()){if(d.parentNode===top&&dq0.p)dq0.p.insertBefore(d,dq0.p.firstChild)}else if(d.parentNode!==top)top.appendChild(d)}};
 const t=document.querySelector('.mth [data-mt="dqgo"]');if(t)t.remove();
 const lb=()=>document.querySelectorAll("#wnWel .moods .mo").forEach(b=>{if(!b.title)b.title=b.textContent.trim();b.setAttribute("aria-label",b.title)});
-mv();lb();setInterval(lb,3000);setTimeout(mv,800);setTimeout(mv,2500);
+mv();lb();setInterval(lb,3000);setInterval(mv,1500);addEventListener("resize",mv);
 }catch(e){}})();</script>
 </body></html>
