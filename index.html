@@ -1616,4 +1616,72 @@ const t=document.querySelector('.mth [data-mt="dqgo"]');if(t)t.remove();
 const lb=()=>document.querySelectorAll("#wnWel .moods .mo").forEach(b=>{if(!b.title)b.title=b.textContent.trim();b.setAttribute("aria-label",b.title)});
 mv();lb();setInterval(lb,3000);setInterval(mv,1500);addEventListener("resize",mv);
 }catch(e){}})();</script>
+<style id="wnVC">
+#wnVs .wvm{font-size:14px;line-height:1.7;color:var(--mut);margin:6px 0 12px}
+#wnVs .wve{background:#ffb38a1f;border:1px solid #ffb38a55;color:#ffe3c8;border-radius:14px;padding:12px 14px;line-height:1.8;margin:8px 0 14px}
+#wnVs .wvt{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+#wnVs .wvp{height:8px;border-radius:99px;background:#ffffff1f;overflow:hidden;margin:6px 0 14px}
+#wnVs .wvp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb38a,#ff8aa5);transition:width .3s linear}
+#wnVs .wvc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px}
+#wnVs .wvc button{background:#ffffff14;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--tx);font-size:13px}
+#wnVs .wvc button.on{background:var(--p);border-color:transparent}
+#wnVs .wvs{display:flex;gap:8px;margin:8px 0}
+#wnVs .wvs select{flex:1;min-width:0}
+#wnVs .wv2{display:block;width:100%;margin-top:8px;background:none;border:0;color:inherit;opacity:.8;padding:10px;font:inherit}
+.wvo{display:block;width:100%;margin:8px 0 0;background:#ffffff14;border:1px dashed #ffffff44;border-radius:14px;padding:11px;color:var(--tx);font-weight:700}
+.ci .wvr{background:#ffffff1c;color:var(--tx);width:42px;padding:0;font-size:18px}
+.wvl{display:block;margin-top:4px}
+.body .vp,.c .vp{margin:8px 0 4px}
+</style>
+<script id="wnVCj">(function(){try{
+const MAXS=30,VO=[["none","من غير تغيير",1],["light","تغيير خفيف",1.12],["high","صوت أرفع",1.32],["deep","صوت أتخن",.8]],RX=/\[\[v:([g-v]{32}):([g-p]{2})\]\]/;
+const S={mode:"",pid:null,ch:"light",raw:null,blob:null,url:null,secs:0,rec:null,chunks:[],t0:0,tm:null,stream:null,busy:0,err:""};
+const ov=document.createElement("div");ov.className="ov";ov.id="wnVs";ov.innerHTML='<div class="sheet"><div class="grab"></div><h2 id="wvT"></h2><div id="wvB"></div></div>';document.body.appendChild(ov);
+const B=()=>document.getElementById("wvB"),T=document.getElementById("wvT");
+const can=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const mm=s=>(s/60|0)+":"+String(Math.max(0,s)%60).padStart(2,"0");
+const esc2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function stopStream(){try{S.stream&&S.stream.getTracks().forEach(t=>t.stop())}catch(e){}S.stream=null;clearInterval(S.tm)}
+function reset(){stopStream();try{S.rec&&S.rec.state=="recording"&&(S.rec.onstop=null,S.rec.stop())}catch(e){}S.rec=null;S.raw=null;S.blob=null;S.secs=0;S.chunks=[];if(S.url){URL.revokeObjectURL(S.url);S.url=null}S.err="";S.busy=0}
+function close(){reset();ov.classList.remove("on")}
+function open(mode,pid){reset();S.mode=mode;S.pid=pid||null;T.textContent=mode=="post"?"🎙 احكي بصوتك":"🎙 رد بصوتك";ov.classList.add("on");paint()}
+function paint(){const st=S.err?"err":S.blob?"ready":S.rec?"rec":"idle";
+if(!can()&&!S.err)S.err="التسج يل الصوتي مش متاح على المتصفح ده. جرّب متصفح أحدث (Chrome أو Safari)، أو اكتب بالنص.".replace("التسج يل","التسجيل");
+const e=S.err?"err":st;
+if(e=="err"){B().innerHTML='<div class="wve">'+esc2(S.err)+'</div><button class="go" data-wv="close">تمام، هكتب بالنص</button>';return}
+if(e=="idle"){B().innerHTML='<p class="wvm">لحد '+MAXS+' ثانية. صوتك بيتغيّر قبل ما يتبعت، والتسجيل الأصلي مبيطلعش من جهازك. الصوت بيتسمع بس، مفيش تحميل. ولو حد سمع حاجة مش مناسبة يقدر يبلّغ عنها.</p><button class="go" data-wv="start">🎙 ابدأ التسجيل</button><button class="wv2" data-wv="close">مش دلوقتي</button>';return}
+if(e=="rec"){B().innerHTML='<div class="wvt" id="wvt">0:00</div><div class="wvp"><i id="wvbar"></i></div><p class="wvm" style="text-align:center">بيسجّل... احكي براحتك. هيقف لوحده عند '+mm(MAXS)+'.</p><button class="go" data-wv="stop">⏹ خلصت</button>';return}
+const sel=S.mode=="post"?'<div class="wvs"><select id="wvCat">'+[...document.querySelectorAll("#cat option")].map(o=>'<option>'+esc2(o.textContent)+'</option>').join("")+'</select><select id="wvInt"><option value="advice">عايز نصيحة</option><option value="vent">عايز أفضفض بس</option></select></div>':"";
+B().innerHTML='<p class="wvm">اسمع قبل ما تبعت</p>'+window.__vp(S.url,S.secs)+'<div class="wvc">'+VO.map(x=>'<button type="button" class="'+(x[0]==S.ch?"on":"")+'" data-wvv="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>'+sel+'<button class="go" data-wv="send" id="wvSend">'+(S.mode=="post"?"انشر بصوتك":"ابعت الرد")+'</button><button class="wv2" data-wv="redo">🔄 سجّل من جديد</button><button class="wv2" data-wv="close">إلغاء</button><div class="err hint" id="wvE"></div>'}
+async function rerender(){const r=VO.find(x=>x[0]==S.ch)[2],o=await window.__wanasProcess(S.raw,r);S.blob=o.blob;S.secs=Math.max(1,o.secs);S.url&&URL.revokeObjectURL(S.url);S.url=URL.createObjectURL(o.blob)}
+async function start(){if(!can()){paint();return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true});S.stream=st;const mr=new MediaRecorder(st);S.chunks=[];
+mr.ondataavailable=e=>e.data&&e.data.size&&S.chunks.push(e.data);
+mr.onstop=async()=>{stopStream();S.rec=null;try{S.raw=await new Blob(S.chunks,{type:mr.mimeType}).arrayBuffer();await rerender()}catch(e){S.raw=null;S.blob=null;S.err="معرفتش أعالج التسجيل. جرّب تاني، أو اكتب بالنص."}paint()};
+S.rec=mr;S.t0=Date.now();mr.start();paint();
+S.tm=setInterval(()=>{const s=(Date.now()-S.t0)/1e3,t=document.getElementById("wvt"),b=document.getElementById("wvbar");if(t)t.textContent=mm(s|0);if(b)b.style.width=Math.min(100,s/MAXS*100)+"%";if(s>=MAXS&&mr.state=="recording")mr.stop()},250)}
+catch(e){stopStream();const n=e&&e.name;S.err=(n=="NotAllowedError"||n=="SecurityError")?"المايك مقفول على المتصفح ده. فعّله من إعدادات الموقع في المتصفح وجرّب تاني، أو اكتب بالنص.":n=="NotFoundError"?"مفيش مايك على الجهاز ده. ممكن تكتب بالنص بدل الصوت.":"معرفتش أفتح المايك دلوقتي. جرّب تاني، أو اكتب بالنص.";paint()}}
+async function send(){if(S.busy||!S.blob)return;if(need())return;S.busy=1;const bt=document.getElementById("wvSend"),er=document.getElementById("wvE");bt&&(bt.disabled=true);
+try{const id=crypto.randomUUID().replace(/-/g,"").replace(/[0-9a-f]/g,c=>"ghijklmnopqrstuv"["0123456789abcdef".indexOf(c)]),ss=String(S.secs).padStart(2,"0").replace(/[0-9]/g,c=>"ghijklmnop"[+c]),t=await tok();
+const r=await fetch(SB+"/storage/v1/object/voices/"+id+".wav",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"audio/wav"},body:S.blob});if(!r.ok)throw new Error(await r.text());
+const body="🎙 رسالة صوتية [[v:"+id+":"+ss+"]]";
+if(S.mode=="post"){const q=ident(),c=document.getElementById("wvCat"),i=document.getElementById("wvInt");await API.post({body,category:c?c.value:"أخرى",intent:i?i.value:"vent",alias:q.alias,avatar:q.avatar,device_id:dev});close();bump();view("home");cat="الكل";chips();await render();toast("اتنشر! صوتك وصل 💜");localStorage.posted="1";window.pushAsk&&setTimeout(pushAsk,800)}
+else{const pid=S.pid,q=ident(pid);await API.comment({post_id:pid,body,alias:q.alias,avatar:q.avatar,device_id:dev});close();bump();await render();toast("الرد الصوتي وصل 💜");window.pushAsk&&setTimeout(pushAsk,800)}}
+catch(x){S.busy=0;bt&&(bt.disabled=false);if(er)er.textContent=/bad words/i.test(String(x&&x.message))?"مقدرتش أبعت الرد ده.":"مقدرتش أبعت، جرّب تاني"}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-wv],[data-wvv],.wvo,.wvr");if(!b)return;
+if(b.classList.contains("wvo")){e.preventDefault();try{sheet(0)}catch(x){}open("post");return}
+if(b.classList.contains("wvr")){e.preventDefault();const c=b.closest(".card");if(c&&need())return;open("reply",c&&c.dataset.id);return}
+if(b.dataset.wvv){S.ch=b.dataset.wvv;if(S.raw){b.disabled=true;try{await rerender()}catch(x){}}paint();return}
+const a=b.dataset.wv;if(a=="close")close();else if(a=="start")start();else if(a=="stop"){S.rec&&S.rec.state=="recording"&&S.rec.stop()}else if(a=="redo"){const m=S.mode,p=S.pid;open(m,p)}else if(a=="send")send()});
+ov.addEventListener("click",e=>{if(e.target===ov&&!(S.rec&&S.rec.state=="recording"))close()});
+/* entry button in the post sheet */
+const t0=document.getElementById("t");if(t0&&!document.getElementById("wvOpenPost")){const o=document.createElement("button");o.type="button";o.className="wvo";o.id="wvOpenPost";o.textContent="🎙 أو احكي بصوتك (لحد "+MAXS+" ثانية)";t0.insertAdjacentElement("afterend",o)}
+/* render voice markers + reply mic buttons */
+function scan(){try{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf("[[v:")>-1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.parentNode.nodeName)?1:2}),L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const m=RX.exec(n.nodeValue);if(!m)return;const p=n.parentNode,inFeed=!!(p.closest&&p.closest("#feed"));n.nodeValue=n.nodeValue.replace(RX,"").trim()||"🎙 رسالة صوتية";
+if(inFeed){const d=document.createElement("div");d.innerHTML=window.__vp(SB+"/storage/v1/object/public/voices/"+m[1]+".wav",+m[2].replace(/[g-p]/g,c=>"0123456789"["ghijklmnop".indexOf(c)]));n.parentNode.insertBefore(d.firstChild,n.nextSibling)}});
+document.querySelectorAll("#feed .ci").forEach(ci=>{if(!ci.querySelector(".wvr")){const b=document.createElement("button");b.type="button";b.className="wvr";b.setAttribute("aria-label","رد بصوتك");b.title="رد بصوتك";b.textContent="🎙";const s=ci.querySelector('[data-a="cm"]');ci.insertBefore(b,s||null)}})}catch(e){}}
+let tt;new MutationObserver(()=>{clearTimeout(tt);tt=setTimeout(scan,50)}).observe(document.body,{childList:true,subtree:true,characterData:false});scan();
+}catch(e){}})();</script>
+
 </body></html>
