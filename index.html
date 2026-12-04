@@ -1736,4 +1736,33 @@ window.applyMood=function(){try{orig&&orig.apply(this,arguments)}catch(e){}apply
 apply();setInterval(apply,3000);
 }catch(e){}})();</script>
 
+<style id="wnV7">
+#wnMoods{position:relative;z-index:3}
+#wnMoods .mo{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#wnMoods .mo:active{transform:scale(.88)}
+#wnMsg{margin:6px 0 0;padding:9px 13px;border-radius:14px;background:#2a2450e6;border:1px solid #ffffff2e;color:#fff;font-size:14px;line-height:1.6;text-align:center;box-shadow:0 6px 18px #0b092066;animation:wnMsgIn .25s ease}
+#wnMsg[hidden]{display:none}
+@keyframes wnMsgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+</style>
+<script id="wnV7j">(function(){try{
+const FB={happy:"فرحتك حلوة! خليها تكمّل 🎉",calm:"رايق؟ حلو. استمتع بالهدوء ده 🌿",tired:"تعبان؟ خد راحتك، ومش مطلوب منك تثبت حاجة 🫶",sad:"من حقك تزعل. إحنا هنا معاك 🤍",anxious:"خد نفس عميق. إنت أقوى من اللحظة دي 🌬"};
+let tm=null,n=0;
+const key=()=>"mood"+(typeof day=="function"?day():"");
+const msg=m=>{let t=FB[m];try{const a=MM[m].t;if(a&&a.length)t=a[(n++)%a.length]}catch(e){}return t};
+const show=m=>{let el=document.getElementById("wnMsg");const w=document.getElementById("wnWel");if(!w)return;
+if(!el){el=document.createElement("div");el.id="wnMsg";el.setAttribute("role","status");w.insertAdjacentElement("afterend",el)}
+el.hidden=false;el.textContent=msg(m);el.style.animation="none";void el.offsetWidth;el.style.animation="";clearTimeout(tm);tm=setTimeout(()=>{el.hidden=true},4000)};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#wnMoods .mo");if(!b)return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+const m=b.dataset.m,first=!localStorage[key()];
+try{localStorage[key()]=m}catch(x){}
+try{document.documentElement.setAttribute("data-mood",m)}catch(x){}
+document.querySelectorAll("#wnMoods .mo").forEach(x=>x.classList.toggle("on",x.dataset.m===m));
+try{window.applyMood&&applyMood()}catch(x){}
+show(m);
+/* save to the server in the background, silently; never blocks the visible response */
+try{if(typeof sess!="undefined"&&sess&&typeof X!="undefined"){Promise.resolve(X.mPost(m)).then(()=>{try{typeof renderDaily=="function"&&renderDaily()}catch(x){}}).catch(()=>{})}}catch(x){}
+},true);
+}catch(e){}})();</script>
+
 </body></html>
