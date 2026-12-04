@@ -584,7 +584,7 @@ html:not(.mobile) .logo .lt .wlA{width:88px!important}html:not(.mobile) .logo .l
 <div class="hint" style="text-align:start">تقدر تغيّر الاسم مرة كل 7 أيام. بعد التغيير هتدخل بالاسم الجديد، ومنشوراتك وردودك القديمة اللي باسمك بتتحدّث بيه.</div>
 <button class="go" id="pfGo">حفظ</button><div id="pfE" class="err hint"></div></div></div>
 <div class="toast" id="toast"></div>
-<div class="ov" id="pks"><div class="sheet"><div class="grab"></div><h2>🔔 عشان تسمع الرد أول بأول</h2><p class="sw-m" id="pkm"></p><button class="go" id="pkok">تمام</button></div></div>
+<div class="ov" id="pks"><div class="sheet"><div class="grab"></div><h2 id="pkt">🔔 تحب نبلغك أول ما حد يرد على حكايتك؟</h2><p class="sw-m" id="pkm"></p><button class="go" id="pkok">تمام</button><button id="pkno" style="display:block;width:100%;margin-top:8px;padding:12px;background:none;border:0;color:inherit;opacity:.75;font:inherit;cursor:pointer">مش دلوقتي</button></div></div>
 <div class="ov" id="jst"><div class="sheet"><div class="grab"></div><h2>رحلة ٧ أيام</h2><p class="sw-m">سطر واحد خاص بيك كل يوم لمدة أسبوع، محدش يشوفه غيرك. اختار موضوع جاهز أو اكتب موضوعك. اختياري وبدون أي التزام.</p><div class="tp" id="jtp"><button data-t="قلق">قلق</button><button data-t="وحدة">وحدة</button><button data-t="ضغط شغل">ضغط شغل</button><button data-t="حزن">حزن</button><button data-t="علاقة">علاقة</button></div><input id="jtx" maxlength="70" placeholder="أو اكتب موضوعك بنفسك..."><button class="go" id="jstgo">ابدأ رحلتي</button><button class="go" id="jstno" style="background:#ffffff14;box-shadow:none;margin-top:8px">مش دلوقتي</button></div></div>
 <div class="ov" id="jov"><div class="sheet"><div class="grab"></div><h2>تحب تتابع نفسك 7 أيام؟</h2>
 <p class="sw-m">سطر واحد خاص بيك كل يوم عن الموضوع ده، ومحدش غيرك يشوفه. بالراحة وبدون أي التزام، وتقدر توقف في أي وقت.</p>
@@ -1153,21 +1153,27 @@ std=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone==
 u8=b=>{const p="=".repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 async function key(){if(!CLOUD)return null;if(ready)return KEYP;ready=(async()=>{try{const r=await rq("push_pub?select=public_key&id=eq.1");KEYP=r&&r[0]&&r[0].public_key||null}catch(e){KEYP=null}return KEYP})();return ready}
 async function cur(){try{const reg=await navigator.serviceWorker.ready;return await reg.pushManager.getSubscription()}catch(e){return null}}
+let tmsg="";
 const box=document.createElement("div");box.id="pushbn";const jr=$("#jr");jr.parentNode.insertBefore(box,jr);
 async function paint(){const hold=$("#pushbox");const k=await key();let a="",b="";
 if(!k||!sess||!prof||!sup()&&!ios()){if(hold)hold.innerHTML="";box.innerHTML="";return}
 if(ios()&&!std()){a=`<div class="pc"><h4>🔔 إشعارات الردود</h4><p>على الآيفون الإشعارات بتشتغل بس لو ونس متضاف للشاشة الرئيسية (iOS 16.4 أو أحدث): من زرار المشاركة في Safari اختار «إضافة إلى الشاشة الرئيسية»، وافتحه من هناك.</p></div>`}
 else if(!sup()){a=""}
 else{const sub=await cur(),on=sub&&Notification.permission=="granted",den=Notification.permission=="denied";
-a=`<div class="pc"><h4>🔔 إشعارات الردود</h4><p>${on?"شغّالة ✅ هيجيلك تنبيه بدون أي تفاصيل لما حد يرد أو يبعتلك دعم.":den?"الإشعارات مقفولة من إعدادات المتصفح. فعّلها من هناك لو حبيت.":"تحب نبلغك لما حد يرد على اعترافك أو يبعتلك دعم؟ الإشعار هيقول بس «فيه رد جديد» من غير أي كلام من الرد."}</p><div class="pb">${on?"":den?"":'<button class="pr" data-pu="on">فعّل الإشعارات</button>'}</div></div>`;
+a=`<div class="pc"><h4>🔔 إشعارات الردود</h4><p>${on?"شغّالة ✅ هيجيلك تنبيه بدون أي تفاصيل لما حد يرد أو يبعتلك دعم.":den?"الإشعارات مقفولة من إعدادات المتصفح. فعّلها من هناك لو حبيت.":"تحب نبلغك لما حد يرد على اعترافك أو يبعتلك دعم؟ الإشعار هيقول بس «فيه رد جديد» من غير أي كلام من الرد."}</p><div class="pb">${on?'<button class="pr" data-pu="test">🔔 جرّب الإشعار</button>':den?"":'<button class="pr" data-pu="on">فعّل الإشعارات</button>'}</div>${on&&tmsg?'<p id="pushtst" style="margin-top:8px">'+tmsg+'</p>':""}</div>`;
 
 }if(hold)hold.innerHTML=a;box.innerHTML=b}
 window.pushPaint=paint;
 async function on(){if(need())return;try{const p=await Notification.requestPermission();if(p!="granted"){toast("تمام، ممكن تفعّلها بعدين من حسابي");paint();return}
 const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEYP)});const j=sub.toJSON();
 await rq("push_subs?on_conflict=endpoint",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_id:sess.uid})});toast("الإشعارات اشتغلت 🔔")}catch(e){toast("معرفتش أفعّل الإشعارات دلوقتي")}paint()}
+async function tst(){try{if(!sup()){tmsg="المتصفح ده مش بيدعم الإشعارات.";paint();return}
+if(Notification.permission!="granted"){tmsg="الإذن مش متفعّل، فعّله من إعدادات المتصفح.";paint();return}
+const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(j,4000))]);
+await reg.showNotification("ونس",{body:"فيه رد جديد على حكايتك",icon:"icon-192.png",badge:"icon-192.png",tag:"wanas-test",renotify:true,dir:"rtl",lang:"ar",vibrate:[200,100,200],data:{url:"./"}});
+tmsg="الإشعارات شغالة على الجهاز ده ✅ لو ما ظهرتش، شوف إعدادات التنبيهات في الموبايل."}catch(e){tmsg="الإشعار التجريبي ما اشتغلش: الخدمة مش مسجّلة أو الجهاز رفضه. جرّب تقفل ونس وتفتحه تاني."}paint()}
 async function off(){try{const sub=await cur();if(sub){const ep=sub.endpoint;await sub.unsubscribe();await rq("push_subs?endpoint=eq."+encodeURIComponent(ep),{method:"DELETE"}).catch(()=>{})}toast("اتوقفت")}catch(e){toast("حصلت مشكلة")}paint()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-pu]");if(!b)return;const a=b.dataset.pu;if(a=="on")on();else if(a=="off")off();else{localStorage.pushno="1";paint()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pu]");if(!b)return;const a=b.dataset.pu;if(a=="on")on();else if(a=="off")off();else if(a=="test")tst();else{localStorage.pushno="1";paint()}});
 paint();})();
 
 /* auto-ask for notifications after first action + in-app new-replies banner */
@@ -1176,20 +1182,23 @@ const sup=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification
 ios=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1),
 std=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const IOS="على الآيفون التنبيهات بتشتغل بس لو ونس متضاف للشاشة الرئيسية (iOS 16.4 أو أحدث): من زرار المشاركة في Safari اختار «إضافة إلى الشاشة الرئيسية»، وافتحه من الأيقونة. ولحد ما تعمل كده، هتلاقي الردود الجديدة جوه التطبيق.",
-ASK="هنبعتلك تنبيه بسيط على موبايلك أول ما حد يرد عليك أو يبعتلك دعم، من غير أي تفاصيل. دلوقتي المتصفح هيسألك عن الإذن، اضغط «سماح» 💜";
+ASK="هنبعتلك تنبيه بسيط على موبايلك أول ما حد يرد عليك أو يبعتلك دعم، من غير أي تفاصيل من الرد. المتصفح هيسألك عن الإذن، اضغط «سماح» 💜",
+DEN="الإشعارات مقفولة دلوقتي على المتصفح. لو حبيت تفعّلها، افتح إعدادات الموقع في المتصفح واسمح بالإشعارات. ولحد وقتها هتلاقي ردودك جوه ونس 💜";
 let mode="";
 window.pushAsk=async function(){if(asking||!CLOUD||!sess||!prof)return;asking=true;try{
 const hasKey=await new Promise(r=>{rq("push_pub?select=public_key&id=eq.1").then(x=>r(!!(x&&x[0]&&x[0].public_key))).catch(()=>r(false))});if(!hasKey)return;
 if(ios()&&!std()){if(sessionStorage.pushAsked)return;mode="ios"}
-else if(!sup()||Notification.permission=="denied")return;
+else if(!sup())return;
+else if(Notification.permission=="denied"){if(sessionStorage.pushAsked)return;mode="den"}
 else{let sub=null;try{sub=await(await navigator.serviceWorker.ready).pushManager.getSubscription()}catch(e){}
 if(sub&&Notification.permission=="granted")return;
 if(Notification.permission=="granted"){clickOn();return}
 if(sessionStorage.pushAsked)return;mode="ask"}
 await new Promise(r=>setTimeout(r,2200));for(let i=0;i<40&&document.querySelector(".ov.on");i++)await new Promise(r=>setTimeout(r,1500));
-sessionStorage.pushAsked="1";$("#pkm").textContent=mode=="ios"?IOS:ASK;$("#pkok").textContent=mode=="ios"?"تمام":"تمام، فعّل التنبيهات";P.classList.add("on")}finally{asking=false}};
+sessionStorage.pushAsked="1";$("#pkm").textContent=mode=="ios"?IOS:mode=="den"?DEN:ASK;$("#pkok").textContent=mode=="ask"?"أيوه، نبلغني 🔔":"تمام";$("#pkno").style.display=mode=="ask"?"block":"none";P.classList.add("on")}finally{asking=false}};
 const clickOn=()=>{const b=document.createElement("button");b.dataset.pu="on";b.style.display="none";document.body.appendChild(b);b.click();b.remove()};
 $("#pkok").onclick=()=>{P.classList.remove("on");if(mode=="ask")clickOn()};
+$("#pkno").onclick=()=>P.classList.remove("on");
 P.addEventListener("click",e=>{if(e.target===P)P.classList.remove("on")});
 const nb=document.createElement("div");nb.id="nbn";$("#calm").before(nb);
 let lastN=-1;function paintNB(){const n=(typeof nUnread=="number"?nUnread:0)*(sess?1:0);if(n===lastN)return;lastN=n;$("#bell").classList.toggle("nw",n>0);if(n>0){let bt=nb.querySelector("#nbb");if(!bt){nb.innerHTML=`<button class="nb" id="nbb"><span>🔔 فيه ردود جديدة على مشاركتك</span><b></b></button>`;bt=nb.firstChild}bt.querySelector("b").textContent=n>9?"9+":n}else nb.innerHTML=""}
