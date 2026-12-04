@@ -1525,4 +1525,46 @@ let t=null;const feed=document.getElementById("feed");if(feed)new MutationObserv
 setInterval(scan,6000);setTimeout(scan,1500);setTimeout(scan,4000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(scan,800)});
 window.__wnScan=scan;
-})();</script></body></html>
+})();</script><style id="wnRD">
+:root{--bg:#161a2e;--bg2:#1f2442;--card:#272c50;--card2:#313761;--line:#ffffff24;--mut:#b4b2d8}
+html,body{background:radial-gradient(900px 520px at 88% -6%,#8b7cf63d,transparent 62%),radial-gradient(760px 480px at 6% 4%,#ffb38a26,transparent 60%),linear-gradient(180deg,#1b2040 0%,#171a32 46%,#13152a 100%) fixed!important;background-color:#161a2e!important}
+header{background:#171b33d9!important}
+.card,.mdc,.pc{background:linear-gradient(180deg,#2d3260e6,#252a50e6)!important;border:1px solid #ffffff26!important;box-shadow:0 10px 30px #0b0d2066,inset 0 1px 0 #ffffff14!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#home .calm{box-shadow:0 12px 34px #0b0d2066!important}
+.chips button{background:#ffffff14!important}
+#wnTop{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin:0 0 4px}
+#wnWel{position:relative;overflow:hidden;border-radius:18px;padding:8px 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#34306b,#41357e 55%,#5a3d86);border:1px solid #ffffff2b;box-shadow:0 10px 26px #0b0d2066,inset 0 1px 0 #ffffff1f}
+#wnWel .wh{flex:1;min-width:0;display:block}
+#wnWel .wm,#wnWel .ws{display:none}
+#wnWel h2{margin:0;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wnWel #mdc{flex:none;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;border-radius:0!important;order:0!important}
+#wnWel #mdc h3,#wnWel #mdc .bar{display:none!important}
+#wnWel .mdc{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#wnWel .moods{display:flex;gap:5px;justify-content:flex-end}
+#wnWel .moods>*{flex:none;width:36px;height:36px;padding:0!important;font-size:0!important;border-radius:50%!important;background:#ffffff1f!important;border:1px solid #ffffff2a!important;display:grid;place-items:center}
+#wnWel .moods .em{font-size:21px!important;font-style:normal}
+.mth{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(min-width:900px){#wnWel{padding:12px 18px}#wnWel h2{font-size:18px}#wnWel .moods>*{width:42px;height:42px}}
+#wnTop #dq{order:0!important;margin:0!important}
+#wnTop .dq{background:linear-gradient(135deg,#3a2f78,#5a3489 60%,#84407f)!important;border:1px solid #ffffff2e!important;box-shadow:0 14px 36px #0b0d2080,inset 0 1px 0 #ffffff22!important;padding:14px 16px!important;border-radius:22px!important}
+#wnTop .dq .k{font-size:12.5px!important;background:#ffd27a2b!important;color:#ffe3b8!important}
+#wnTop .dq h2{font-size:17px!important;line-height:1.55!important}
+#wnTop .dq .xp{padding:10px 20px!important;font-size:15px!important;box-shadow:0 8px 20px #ff8aa555}
+#home .hero{margin-top:2px}
+#home .hero h1{font-size:25px}
+.wrap{gap:14px}
+@media(min-width:900px){#wnTop .dq h2{font-size:19px!important}}
+</style>
+<script id="wnRDj">(function(){try{const h=document.getElementById("home");if(!h||document.getElementById("wnTop"))return;
+const top=document.createElement("div");top.id="wnTop";
+const w=document.createElement("section");w.id="wnWel";w.setAttribute("aria-label","أهلاً بيك في ونس");
+let nm="";try{nm=(prof&&prof.username)||""}catch(e){}
+w.innerHTML='<div class="wh"><h2></h2></div>';
+w.querySelector("h2").textContent=nm?("أهلًا بيك يا "+nm+" 💜"):"أهلًا بيك في ونس 💜";
+top.appendChild(w);h.insertBefore(top,h.firstChild);
+const mv=()=>{const m=document.getElementById("mdc"),d=document.getElementById("dq");if(m&&m.parentNode!==w)w.appendChild(m);if(d&&d.parentNode!==top)top.appendChild(d)};
+const t=document.querySelector('.mth [data-mt="dqgo"]');if(t)t.remove();
+const lb=()=>document.querySelectorAll("#wnWel .moods .mo").forEach(b=>{if(!b.title)b.title=b.textContent.trim();b.setAttribute("aria-label",b.title)});
+mv();lb();setInterval(lb,3000);setTimeout(mv,800);setTimeout(mv,2500);
+}catch(e){}})();</script>
+</body></html>
