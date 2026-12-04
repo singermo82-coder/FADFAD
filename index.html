@@ -1720,4 +1720,20 @@ mk();setInterval(()=>{mk();sync()},2000);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#wnMoods .mo");if(b)setTimeout(sync,700)});
 }catch(e){}})();</script>
 
+<style id="wnV6">
+/* mood theme: the whole app background follows the picked mood (was the calm-card photo, compacted away) */
+html[data-mood="happy"],html[data-mood="happy"] body{background:radial-gradient(900px 520px at 88% -6%,#ffd27a54,transparent 62%),radial-gradient(760px 480px at 6% 4%,#c98a2a40,transparent 60%),linear-gradient(180deg,#221d42 0%,#1b1931 46%,#161428 100%) fixed!important;background-color:#1b1931!important}
+html[data-mood="calm"],html[data-mood="calm"] body{background:radial-gradient(900px 520px at 88% -6%,#7ae0c04f,transparent 62%),radial-gradient(760px 480px at 6% 4%,#2a8a7a3d,transparent 60%),linear-gradient(180deg,#18243c 0%,#151d31 46%,#121726 100%) fixed!important;background-color:#151d31!important}
+html[data-mood="tired"],html[data-mood="tired"] body,html[data-mood="sad"],html[data-mood="sad"] body{background:radial-gradient(900px 520px at 88% -6%,#ffb38a4f,transparent 62%),radial-gradient(760px 480px at 6% 4%,#b0603a3d,transparent 60%),linear-gradient(180deg,#241c38 0%,#1d1830 46%,#171428 100%) fixed!important;background-color:#1d1830!important}
+html[data-mood="anxious"],html[data-mood="anxious"] body{background:radial-gradient(900px 520px at 88% -6%,#8ad0ff4d,transparent 62%),radial-gradient(760px 480px at 6% 4%,#3a7aa83d,transparent 60%),linear-gradient(180deg,#182240 0%,#151c33 46%,#121729 100%) fixed!important;background-color:#151c33!important}
+</style>
+<script id="wnV6j">(function(){try{
+const orig=window.applyMood;
+const cur=()=>{try{return localStorage["mood"+(typeof day=="function"?day():"")]||""}catch(e){return""}};
+const apply=()=>{try{const m=cur(),de=document.documentElement;
+if(/^(happy|calm|tired|sad|anxious)$/.test(m))de.setAttribute("data-mood",m);else de.removeAttribute("data-mood")}catch(e){}};
+window.applyMood=function(){try{orig&&orig.apply(this,arguments)}catch(e){}apply()};
+apply();setInterval(apply,3000);
+}catch(e){}})();</script>
+
 </body></html>
