@@ -1703,4 +1703,21 @@ html.mobile #home .chips{padding:0!important}
 html.dk #wnMic{left:28px;bottom:100px}
 </style>
 <script id="wnV4j">(function(){try{if(document.getElementById("wnMic"))return;const b=document.createElement("button");b.type="button";b.className="wvo";b.id="wnMic";b.setAttribute("aria-label","احكي بصوتك: سجّل رسالة صوتية");b.innerHTML='<span class="em">🎙</span><span>احكي بصوتك</span>';document.body.appendChild(b)}catch(e){}})();</script>
+<style id="wnV5">
+/* mood buttons always visible in the greeting strip (phone); desktop keeps the mood panel */
+html.mobile #wnWel #mdc{display:none!important}
+html:not(.mobile) #wnMoods{display:none!important}
+#wnMoods .mo.on{background:var(--p,#8b7cf6)!important;border-color:transparent!important;box-shadow:0 0 0 2px #ffffff59}
+</style>
+<script id="wnV5j">(function(){try{
+const M=[["happy","😄","مبسوط"],["calm","😌","رايق"],["tired","😴","تعبان"],["sad","😔","زعلان"],["anxious","😰","قلقان"]];
+const mk=()=>{const w=document.getElementById("wnWel");if(!w||document.getElementById("wnMoods"))return;
+const g=document.createElement("div");g.className="moods";g.id="wnMoods";
+g.innerHTML=M.map(x=>'<button type="button" class="mo" data-m="'+x[0]+'" title="'+x[2]+'" aria-label="'+x[2]+'"><i class="em">'+x[1]+'</i>'+x[2]+'</button>').join("");
+w.appendChild(g);sync()};
+const sync=()=>{try{const k=localStorage["mood"+(typeof day=="function"?day():"")];document.querySelectorAll("#wnMoods .mo").forEach(b=>b.classList.toggle("on",b.dataset.m===k))}catch(e){}};
+mk();setInterval(()=>{mk();sync()},2000);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#wnMoods .mo");if(b)setTimeout(sync,700)});
+}catch(e){}})();</script>
+
 </body></html>
