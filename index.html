@@ -1789,4 +1789,22 @@ html[data-mood="sad"] #wnWel{background:linear-gradient(rgba(12,10,28,.42),rgba(
 </style>
 <script id="wnV10j">(function(){try{const set=()=>{const h=document.querySelector("#wnWel h2");if(!h||h.dataset.wn10)return;h.dataset.wn10=1;h.innerHTML="مزاجك إيه النهاردة؟<small>اختار واحد 👆</small>"};set();setInterval(set,1500)}catch(e){}})();</script>
 
+<style id="wnV11">
+#wnWel h2 .g{display:block;font-size:14px;font-weight:800;white-space:nowrap}
+#wnWel h2 .g b{display:inline-block;max-width:78px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font-weight:800}
+#wnWel h2 small{font-size:12px!important}
+#wnReg{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:6px 6px 6px 12px;border-radius:14px;background:#2a2450e6;border:1px solid #ffffff2e;color:#fff;font-size:13px;line-height:1.5}
+#wnReg span{flex:1;min-width:0}
+#wnReg button{flex:none;background:linear-gradient(135deg,#8b7cf6,#b46cf0);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;touch-action:manipulation}
+#wnReg[hidden]{display:none}
+</style>
+<script id="wnV11j">(function(){try{let last=null;const nm=()=>{try{return((typeof sess!="undefined"&&sess&&typeof prof!="undefined"&&prof&&prof.username)||"").toString().trim()}catch(e){return""}};
+const paint=()=>{const h=document.querySelector("#wnWel h2");if(!h)return;const n=nm();if(last===n&&h.querySelector(".g"))return;last=n;
+h.dataset.wn10=1;h.textContent="";const g=document.createElement("span");g.className="g";
+if(n){g.append("أهلًا بيك يا ");const b=document.createElement("b");b.textContent=n;g.append(b);g.append(" 💜")}else g.append("أهلًا بيك 💜");
+const s=document.createElement("small");s.textContent="مزاجك إيه؟ اختار 👆";h.append(g,s)};
+const reg=()=>{try{const w=document.getElementById("wnWel");if(!w)return;let r=document.getElementById("wnReg");const out=typeof CLOUD!="undefined"&&CLOUD&&!(typeof sess!="undefined"&&sess);
+if(!r){r=document.createElement("div");r.id="wnReg";r.innerHTML='<span>سجّل حسابك عشان تشارك وتتابع ردودك 💜</span><button type="button">سجّل</button>';r.querySelector("button").addEventListener("click",()=>{try{authOpen("up")}catch(e){}});w.insertAdjacentElement("afterend",r)}r.hidden=!out}catch(e){}};
+paint();reg();setInterval(()=>{paint();reg()},1200)}catch(e){}})();</script>
+
 </body></html>
