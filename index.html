@@ -1422,4 +1422,98 @@ const ok=()=>{try{return isAdm()||!!(prof&&String(prof.username||"").toLowerCase
 function sync(){try{const on=ok();R.toggleAttribute("data-adm",on);if(!on)return;const d=(typeof D!="undefined"&&D)||{},n=x=>Array.isArray(x)?x.length:"–",lv=window.__live==null?"–":window.__live;
  const html=`<span>🟢 <b id="lvn">${lv}</b> متواجدين</span><span>📝 <b>${n(d.p)}</b> بوست</span><span>💬 <b>${n(d.c)}</b> رد</span><span>🤝 <b>${n(d.r)}</b> دعم</span>`;if(s.innerHTML!==html)s.innerHTML=html}catch(e){}}
 s.addEventListener("click",e=>{if(!ok()||!e.target.closest("span"))return;admTab="on";view("adminv")});
-sync();setInterval(sync,2500);addEventListener("resize",()=>setTimeout(sync,200));addEventListener("orientationchange",()=>setTimeout(sync,400));addEventListener("load",()=>setTimeout(sync,600));document.addEventListener("visibilitychange",sync);window.__admSync=sync})();</script></body></html>
+sync();setInterval(sync,2500);addEventListener("resize",()=>setTimeout(sync,200));addEventListener("orientationchange",()=>setTimeout(sync,400));addEventListener("load",()=>setTimeout(sync,600));document.addEventListener("visibilitychange",sync);window.__admSync=sync})();</script><style id="wn-back-css">
+#wnBan{margin:0 0 8px;order:0}
+#wnBan .bb{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#6fe0b0,#3fb98a);color:#0d2a22;font-weight:800;font-size:14px;text-align:start;box-shadow:0 4px 16px #3fb98a55}
+#wnBan .bb span{flex:1}#wnBan .bb b{background:#0d2a22;color:#6fe0b0;border-radius:999px;min-width:24px;padding:2px 8px;text-align:center;font-size:13px}
+#wnBan .bx{flex:none;background:none;border:0;color:#0d2a22;font-size:18px;line-height:1;padding:2px 4px;opacity:.7}
+#wnBan .row{display:flex;align-items:center;gap:6px}
+html.mobile #home #wnr{order:3}
+#wnr{background:linear-gradient(180deg,var(--card),#1d1939);border:1px solid #6fe0b066;border-radius:18px;padding:12px;margin:0 0 12px;box-shadow:0 8px 24px #0003}
+#wnr h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+#wnr h3 b{background:#6fe0b0;color:#0d2a22;border-radius:999px;padding:1px 9px;font-size:12.5px}
+#wnr .it{background:#ffffff0d;border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 7px}
+#wnr .it small{display:block;color:var(--mut);font-size:11.5px;margin-bottom:3px}
+#wnr .it p{margin:0;font-size:14px;line-height:1.6;word-break:break-word}
+#wnr .it .al{font-weight:800;color:#ffd27a}
+#wnr .it .ln{display:flex;align-items:center;gap:8px}#wnr .it .ln p{flex:1;min-width:0}
+#wnr .it .rb{flex:none;background:#8b7cf622;border:1px solid #8b7cf666;color:var(--tx);border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px}
+#wnr .it .rf{display:flex;gap:6px;margin-top:8px}
+#wnr .it .rf input{flex:1;min-width:0;border-radius:12px;padding:9px 10px;font-size:14px;background:#ffffff14!important;color:var(--tx)!important;border:1px solid var(--line)!important;outline:0}#wnr .it .rf input::placeholder{color:var(--mut)}
+#wnr .it .rf button{flex:none;border:0;border-radius:12px;padding:0 16px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-weight:800}
+#wnr .ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#wnr .ft button{background:#ffffff12;border:1px solid #ffffff2a;color:var(--tx);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700}
+#wnRetro{position:fixed;inset:0;z-index:70;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
+#wnRetro .bx{max-width:360px;width:100%;background:linear-gradient(180deg,#2a2060,#1d1939);border:1px solid #6fe0b088;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 20px 60px #000a}
+#wnRetro h2{margin:0 0 8px;font-size:19px}#wnRetro p{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--tx)}
+#wnRetro .go{display:block;width:100%;border:0;border-radius:14px;padding:12px;background:linear-gradient(135deg,#6fe0b0,#3fb98a);color:#0d2a22;font-weight:800;font-size:15px;margin-bottom:8px}
+#wnRetro .no{display:block;width:100%;background:none;border:0;color:var(--mut);padding:8px;font-size:13.5px}
+</style>
+<script id="wn-back-js">(function(){
+const LS=localStorage,$1=s=>document.querySelector(s);
+const ok=()=>{try{return !!(prof&&prof.username&&(sess||!CLOUD))}catch(e){return false}};
+const uid=()=>{try{return(sess&&sess.uid)||"demo"}catch(e){return"demo"}};
+const jr=(k,d)=>{try{return JSON.parse(LS[k]||d)}catch(e){return JSON.parse(d)}};
+const esc2=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cut=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s};
+const baseTitle=document.title;
+const home=document.getElementById("home"),hf=home&&home.querySelector(".hf");
+if(!home||!hf)return;
+const ban=document.createElement("div");ban.id="wnBan";ban.hidden=true;
+const st=document.getElementById("stats");home.insertBefore(ban,st&&st.parentNode===home?st.nextSibling:home.firstChild);
+const card=document.createElement("section");card.id="wnr";card.hidden=true;const cl=document.getElementById("calm");if(cl&&cl.parentNode===home)home.insertBefore(card,cl);else hf.insertBefore(card,hf.firstChild);
+/* remember own posts made from now on (alias+body match on the next scan) */
+try{const op=API.post;API.post=function(x){try{LS.wnPend=JSON.stringify({b:x&&x.body,a:x&&x.alias,t:Date.now()})}catch(e){}return op.apply(API,arguments)}}catch(e){}
+let srv=null,srvAt=0,devOk=true,S={posts:0,total:0,unseen:[]},key="",more=false,replyTo=null,first=true,retroDone=false;
+async function srvIds(){if(!CLOUD||!sess)return[];if(srv&&Date.now()-srvAt<60000)return srv;srvAt=Date.now();const s=new Set();
+ if(devOk){try{(await rq("posts?select=id&device_id=eq."+encodeURIComponent(sess.uid)+"&limit=200")).forEach(x=>s.add(x.id))}catch(e){devOk=false}}
+ try{(await rq("notifications?select=post_id&limit=200")).forEach(x=>x.post_id&&s.add(x.post_id))}catch(e){}
+ srv=[...s];return srv}
+async function scan(){if(!ok()||typeof D==="undefined"||!D||!D.p)return;
+ const U=uid(),mine=new Set(jr("wnMine_"+U,"[]"));(await srvIds()).forEach(i=>mine.add(i));
+ const me=String(prof.username).toLowerCase();
+ D.p.forEach(p=>{if(String(p.alias||"").toLowerCase()==me)mine.add(p.id)});
+ const pe=jr("wnPend","null");if(pe&&pe.b){const m=D.p.find(p=>p.body==pe.b&&p.alias==pe.a);if(m){mine.add(m.id);LS.removeItem("wnPend")}else if(Date.now()-pe.t>864e5)LS.removeItem("wnPend")}
+ LS["wnMine_"+U]=JSON.stringify([...mine].slice(-300));
+ const seen=new Set(jr("wnSeen_"+U,"[]")),al=jr2("al");
+ const mp=D.p.filter(p=>mine.has(p.id)),all=[];
+ mp.forEach(p=>(D.c||[]).forEach(c=>{if(c.post_id!=p.id)return;if(String(c.alias||"").toLowerCase()==me||al[p.id]===c.alias)return;all.push({c,p})}));
+ all.sort((a,b)=>String(b.c.created_at).localeCompare(String(a.c.created_at)));
+ S={posts:mp.length,total:all.length,unseen:all.filter(x=>!seen.has(x.c.id))};paint()}
+function jr2(k){try{return JSON.parse(sessionStorage[k]||"{}")}catch(e){return{}}}
+function markSeen(ids){const U=uid(),s=new Set(jr("wnSeen_"+U,"[]"));ids.forEach(i=>s.add(i));LS["wnSeen_"+U]=JSON.stringify([...s].slice(-500))}
+function paint(){const n=S.unseen.length;
+ try{document.title=n?`(${n}) `+baseTitle:baseTitle}catch(e){}
+ try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge&&navigator.clearAppBadge()}}catch(e){}
+ const k=JSON.stringify([n,S.unseen.slice(0,12).map(x=>x.c.id),more,replyTo,sessionStorage.wnBanX||""]);
+ const ae=document.activeElement;if(k===key||(ae&&card.contains(ae)&&ae.tagName=="INPUT"))return;key=k;
+ if(!n||!ok()){ban.hidden=true;card.hidden=true;ban.innerHTML="";card.innerHTML="";maybeRetro();return}
+ ban.hidden=!!sessionStorage.wnBanX;
+ if(!ban.hidden)ban.innerHTML=`<div class="row"><button class="bb" data-wn="go"><span>🔔 فيه ناس ردّت على حكايتك، ادخل شوف</span><b>${n>9?"9+":n}</b></button><button class="bx" data-wn="x" aria-label="إخفاء">×</button></div>`;
+ const list=S.unseen.slice(0,more?12:3);
+ card.hidden=false;card.innerHTML=`<h3>💬 ردود على حكايتك <b>${n}</b></h3>`+list.map(x=>{const id=x.c.id,pid=x.p.id;return`<div class="it" data-cid="${esc2(id)}" data-pid="${esc2(pid)}"><small>على: «${esc2(cut(x.p.body,34))}»</small><div class="ln"><p><span class="al">${esc2(x.c.alias)}</span>: ${esc2(cut(x.c.body,120))}</p>${replyTo==id?"":`<button class="rb" data-wn="rp">↩ رد</button>`}</div>${replyTo==id?`<div class="rf"><input autocomplete="off" maxlength="1000" placeholder="اكتب ردك..." enterkeyhint="send"><button data-wn="send">ابعت</button></div>`:""}</div>`}).join("")+`<div class="ft">${n>3&&!more?`<button data-wn="more">كمان ${n-3} رد</button>`:""}<button data-wn="seen">تمام، شفتهم</button></div>`;
+ if(replyTo){const i=card.querySelector(".rf input");i&&i.focus()}
+ maybeRetro()}
+function maybeRetro(){if(retroDone||!ok()||!S.posts||!S.total)return;const f="wnRetro_"+uid();if(LS[f]){retroDone=true;return}
+ if(document.querySelector(".ov.on")||document.getElementById("wnRetro"))return;retroDone=true;
+ setTimeout(()=>{if(document.querySelector(".ov.on"))return;const o=document.createElement("div");o.id="wnRetro";
+ o.innerHTML=`<div class="bx"><h2>🤍 فيه ناس ردّت على حكايتك</h2><p>حكاياتك وصلت لناس سمعوك وكتبوا لك. هتلاقي ردودهم في كارت «ردود على حكايتك» فوق الصفحة، وكمان في جرس الإشعارات 🔔. تقدر ترد عليهم من هناك على طول.</p><button class="go" data-wn="rgo">شوف الردود</button><button class="no" data-wn="rno">بعدين</button></div>`;
+ document.body.appendChild(o)},2200)}
+function closeRetro(go){LS["wnRetro_"+uid()]="1";const o=document.getElementById("wnRetro");o&&o.remove();if(go)goCard()}
+function goCard(){try{view("home")}catch(e){}setTimeout(()=>{(card.hidden?home:card).scrollIntoView({behavior:"smooth",block:"start"})},60)}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-wn]");if(!b)return;const a=b.dataset.wn,it=b.closest(".it");
+ if(a=="go"){goCard()}
+ else if(a=="x"){sessionStorage.wnBanX="1";key="";paint()}
+ else if(a=="more"){more=true;key="";paint()}
+ else if(a=="seen"){markSeen(S.unseen.map(x=>x.c.id));replyTo=null;S.unseen=[];key="";paint()}
+ else if(a=="rp"){replyTo=it.dataset.cid;key="";paint()}
+ else if(a=="send"){const i=it.querySelector("input"),v=i.value.trim();if(!v)return;if(window.badCheck&&badCheck(v))return;if(typeof need=="function"&&need())return;b.disabled=true;
+  try{const pid=it.dataset.pid,q=ident(pid);await API.comment({post_id:pid,body:v,alias:q.alias,avatar:q.avatar,device_id:dev});markSeen([it.dataset.cid]);replyTo=null;key="";try{bump()}catch(x){}toast("اتبعت 💜");await render();await scan()}catch(x){b.disabled=false;toast("معرفتش أبعت، جرّب تاني")}}
+ else if(a=="rgo")closeRetro(true);
+ else if(a=="rno")closeRetro(false)});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches("#wnr .rf input")){e.preventDefault();e.target.closest(".it").querySelector('[data-wn="send"]').click()}});
+let t=null;const feed=document.getElementById("feed");if(feed)new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,300)}).observe(feed,{childList:true,subtree:true});
+setInterval(scan,6000);setTimeout(scan,1500);setTimeout(scan,4000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(scan,800)});
+window.__wnScan=scan;
+})();</script></body></html>
